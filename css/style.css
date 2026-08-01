@@ -112,30 +112,32 @@ img { display: block; max-width: 100%; }
   color: var(--gold-dim);
 }
 
-/* ---------- sound toggle ---------- */
+/* ---------- sound toggle ----------
+   Subtle icon-only fallback control — audio tries to start itself
+   (autoplay, else first-interaction), so this isn't the primary path,
+   just a quiet mute/unmute affordance that's always available. */
 .sound-toggle {
   position: fixed;
-  top: clamp(16px, 3vw, 28px);
-  right: clamp(16px, 3vw, 28px);
+  top: clamp(14px, 3vw, 24px);
+  right: clamp(14px, 3vw, 24px);
   z-index: 600;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px 9px 12px;
-  border: 1px solid rgba(215, 181, 109, 0.4);
-  border-radius: 999px;
-  background: rgba(7, 15, 14, 0.55);
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(215, 181, 109, 0.28);
+  border-radius: 50%;
+  background: rgba(7, 15, 14, 0.4);
   backdrop-filter: blur(8px);
-  color: var(--gold-soft);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: rgba(232, 211, 160, 0.75);
   cursor: pointer;
   transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema), opacity 0.5s var(--ease-cinema);
   opacity: 0;
 }
-.sound-toggle.is-visible { opacity: 1; }
+.sound-toggle.is-visible { opacity: 0.8; }
+.sound-toggle.is-visible:hover { opacity: 1; }
 .sound-toggle:hover {
   background: rgba(215, 181, 109, 0.14);
   border-color: var(--gold);
@@ -143,13 +145,44 @@ img { display: block; max-width: 100%; }
 .sound-toggle .icon-on { display: none; }
 .sound-toggle.is-playing .icon-on { display: block; }
 .sound-toggle.is-playing .icon-muted { display: none; }
-.sound-toggle.is-playing { animation: soundPulse 2.4s ease-in-out infinite; }
-@keyframes soundPulse {
-  0%, 100% { border-color: rgba(215, 181, 109, 0.4); }
-  50% { border-color: rgba(215, 181, 109, 0.85); }
+
+/* ---------- scroll hint (first frames only) ---------- */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 6vh, 64px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-soft);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s var(--ease-cinema);
+}
+.scroll-hint.is-visible { opacity: 0.9; }
+.scroll-hint.is-fading { opacity: 0 !important; }
+.scroll-hint-hand {
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.6));
+  animation: scrollHintBob 1.7s ease-in-out infinite;
+}
+@keyframes scrollHintBob {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.55; }
+}
+.scroll-hint-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(12px, 1.4vw, 15px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  white-space: nowrap;
 }
 
-/* ---------- stages (hero / cta) ---------- */
+/* ---------- stages (cta) ---------- */
 #storyScroller {
   position: relative;
   z-index: 1;
@@ -175,97 +208,6 @@ img { display: block; max-width: 100%; }
 }
 .film-perf--top { top: 0; }
 .film-perf--bottom { bottom: 0; }
-
-/* ---------- HERO ---------- */
-.hero-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(120% 80% at 50% 30%, rgba(19, 61, 56, 0.9) 0%, var(--teal-deep) 55%, var(--ink) 100%);
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(115deg, rgba(215,181,109,0.035) 0px, rgba(215,181,109,0.035) 1px, transparent 1px, transparent 90px);
-  opacity: 0.6;
-}
-
-.hero-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(2,6,6,0.75) 100%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 4;
-  text-align: center;
-  padding: 0 24px;
-  max-width: 760px;
-}
-
-.hero-logo {
-  width: clamp(150px, 22vw, 260px);
-  height: auto;
-  margin: 0 auto 28px;
-  filter: drop-shadow(0 8px 40px rgba(215, 181, 109, 0.25));
-  opacity: 0;
-}
-
-.hero-kicker {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(14px, 1.8vw, 18px);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin: 0 0 18px;
-  opacity: 0;
-}
-
-.hero-line {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  font-size: clamp(20px, 3vw, 32px);
-  line-height: 1.4;
-  color: var(--cream);
-  margin: 0;
-  opacity: 0;
-}
-
-.scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(28px, 5vh, 56px);
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  border: none;
-  color: var(--gold-soft);
-  cursor: pointer;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0;
-}
-.scroll-cue svg { color: var(--gold-soft); }
-.scroll-dot {
-  animation: scrollDotMove 1.8s ease-in-out infinite;
-}
-@keyframes scrollDotMove {
-  0% { transform: translateY(0); opacity: 1; }
-  60% { transform: translateY(9px); opacity: 0.2; }
-  61% { transform: translateY(0); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
 
 /* ---------- SCROLL-SCRUBBED FILM ---------- */
 .scrub-wrap {
@@ -338,6 +280,11 @@ img { display: block; max-width: 100%; }
     repeating-linear-gradient(115deg, rgba(215,181,109,0.03) 0px, rgba(215,181,109,0.03) 1px, transparent 1px, transparent 90px);
   opacity: 0.5;
 }
+.cta-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(2,6,6,0.75) 100%);
+}
 .cta-button {
   position: relative;
   z-index: 5;
@@ -379,8 +326,8 @@ img { display: block; max-width: 100%; }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-dot { animation: none; }
-  .stage-img, .hero-logo, .hero-kicker, .hero-line, .scroll-cue, .cta-button, .cta-footer, .scrub-caption {
+  .scroll-hint-hand { animation: none; }
+  .cta-button, .cta-footer, .scrub-caption, .scroll-hint {
     transition: none !important;
   }
 }
@@ -390,8 +337,4 @@ img { display: block; max-width: 100%; }
   .stage { min-height: 420px; }
   .scrub-caption { font-size: 11px; }
   .cta-button { padding: 14px 32px; }
-}
-
-@media (max-width: 480px) {
-  .hero-line { font-size: 18px; }
 }

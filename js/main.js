@@ -16,7 +16,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------------- film sequence config ---------------- */
-  var FRAME_COUNT = 280;
+  var FRAME_COUNT = 1620;
   var DURATION_S = 162.000; // source video duration, for caption timing math only
   var FRAME_DIR = "assets/frames/";
 
@@ -59,10 +59,12 @@
   var loaderPct = document.getElementById("loaderPct");
   var soundToggle = document.getElementById("soundToggle");
   var bgAudio = document.getElementById("bgAudio");
+  var scrollHint = document.getElementById("scrollHint");
 
   var lastFrameIndex = -1;
   var lastCaptionText = null;
   var cssWidth = 0, cssHeight = 0;
+  var canvasReady = false; // true only once resizeCanvas() has actually produced real (non-zero) dimensions
 
   /* ---------------- canvas sizing ---------------- */
   // CSS 100svh can briefly resolve to 0 (dynamic-toolbar viewport not yet
@@ -88,6 +90,7 @@
     canvas.width = Math.round(cssWidth * dpr);
     canvas.height = Math.round(cssHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvasReady = true;
     drawFrame(Math.max(lastFrameIndex, 0), true);
   }
 
@@ -122,6 +125,7 @@
     ctx.drawImage(img, dx, dy, dw, dh);
 
     updateCaption(index);
+    maybeDismissScrollHint(index);
   }
 
   function updateCaption(index) {
@@ -140,6 +144,26 @@
   }
 
   /* ---------------- preload ---------------- */
+  // Landing IS frame 0 now (no separate hero) — it must never wait on the
+  // full 1600+ frame batch. Paint frame 0 the instant it individually
+  // finishes loading/decoding, completely independent of the aggregate
+  // preload promise (which still gates enabling scroll/pin, since that
+  // needs the rest of the sequence available).
+  function paintFirstFrameWhenReady() {
+    var first = images[0];
+    if (!first) return;
+    function paint() {
+      resizeCanvas();
+      drawFrame(0, true);
+      if (scrollHint) scrollHint.classList.add("is-visible");
+    }
+    if (first.complete && first.naturalWidth > 0) {
+      paint();
+    } else {
+      first.addEventListener("load", paint, { once: true });
+    }
+  }
+
   function preloadFrames() {
     return new Promise(function (resolve) {
       var loaded = 0;
@@ -161,26 +185,51 @@
         img.src = framePath(i);
         images[i] = img;
       }
+      paintFirstFrameWhenReady();
     });
   }
 
   /* ---------------- scroll-pin scrub ---------------- */
+  // Karan, twice, explicitly: the slow deliberate scroll IS the feature of
+  // a scrollytelling site, not incidental. Industry-standard approach
+  // (Apple-style product pages): don't predict one "human scroll speed" —
+  // make the pinned runway generous enough (~15-25px per frame) that it
+  // absorbs slow wheel ticks, fast trackpad swipes, and everything between
+  // without ever feeling rushed.
   function getScrollDistance() {
-    var pxPerFrame = 16;
-    return Math.max(FRAME_COUNT * pxPerFrame, window.innerHeight * 3.2);
+    var pxPerFrame = 20;
+    return Math.max(FRAME_COUNT * pxPerFrame, window.innerHeight * 8);
+  }
+
+  // the scroll-hint (hand icon + "scroll slowly") only makes sense for the
+  // first handful of frames — fade it out for good once the visitor has
+  // clearly started scrolling, never show it again after that.
+  var SCROLL_HINT_FADE_FRAME = 30; // ~2% into the sequence
+  var scrollHintDismissed = false;
+  function maybeDismissScrollHint(index) {
+    if (scrollHintDismissed || !scrollHint) return;
+    if (index > SCROLL_HINT_FADE_FRAME) {
+      scrollHintDismissed = true;
+      scrollHint.classList.add("is-fading");
+    }
   }
 
   function initScrub() {
     syncPinHeight();
     resizeCanvas();
     drawFrame(0, true);
+    if (scrollHint) scrollHint.classList.add("is-visible");
 
     // Belt-and-suspenders: if the very first layout pass still reported a
     // zero-size box, catch up on the next couple of animation frames rather
-    // than leaving the canvas permanently blank.
+    // than leaving the canvas permanently blank. NOTE: must check
+    // `canvasReady`, not `canvas.width` — a plain <canvas> defaults to
+    // width=300 before anything is ever drawn, so checking canvas.width>0
+    // was always true and this retry loop never actually retried. That was
+    // the real cause of a blank canvas persisting past the loading screen.
     var retries = 0;
     (function retryIfBlank() {
-      if (canvas.width > 0 || retries >= 5) return;
+      if (canvasReady || retries >= 20) return;
       retries++;
       requestAnimationFrame(function () {
         resizeCanvas();
@@ -258,6 +307,12 @@
 
   function initAudio() {
     if (!bgAudio || !soundToggle) return;
+
+    // Karan: keep the music on by default, don't gate it behind a click.
+    // Try autoplay-with-sound immediately; browsers that block it (no prior
+    // interaction in this session) reject the play() promise silently here,
+    // and the first-interaction listeners below catch it the moment they can.
+    playAudio();
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (evt) {
       window.addEventListener(evt, tryStartAudio, { once: true, passive: true });
     });
@@ -313,44 +368,6 @@
     },
   });
 
-  /* ---------------- hero entrance + exit ---------------- */
-  var heroTl = gsap.timeline({ delay: 0.15 });
-  heroTl
-    .to(".hero-logo", { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 0)
-    .fromTo(".hero-logo", { y: 24 }, { y: 0, duration: 1.1, ease: "power3.out" }, 0)
-    .to(".hero-kicker", { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.35)
-    .fromTo(".hero-kicker", { y: 16 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.35)
-    .to(".hero-line", { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.55)
-    .fromTo(".hero-line", { y: 16 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.55)
-    .to(".scroll-cue", { opacity: 1, duration: 1, ease: "power2.out" }, 1.1);
-
-  gsap.to(".hero-content", {
-    opacity: 0,
-    y: -70,
-    scale: 1.05,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero-stage",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
-  gsap.to(".hero-bg, .hero-vignette", {
-    opacity: 0.2,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero-stage",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
-
-  document.getElementById("scrollCue").addEventListener("click", function () {
-    scrubWrap.scrollIntoView({ behavior: "smooth" });
-  });
-
   /* ---------------- CTA button + footer reveal ---------------- */
   gsap.to(".cta-button", {
     opacity: 1,
@@ -374,9 +391,12 @@
   });
 
   /* ---------------- boot ---------------- */
+  // audio doesn't need to wait on the (1600+-frame) image preload — start
+  // trying immediately so music is already playing by the time the film is ready
+  initAudio();
+
   preloadFrames().then(function () {
     initScrub();
-    initAudio();
     if (loaderEl) loaderEl.classList.add("is-hidden");
     ScrollTrigger.refresh();
   });
