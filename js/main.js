@@ -58,6 +58,7 @@
   var loaderBarFill = document.getElementById("loaderBarFill");
   var loaderPct = document.getElementById("loaderPct");
   var soundToggle = document.getElementById("soundToggle");
+  var soundToggleLabel = document.getElementById("soundToggleLabel");
   var bgAudio = document.getElementById("bgAudio");
   var scrollHint = document.getElementById("scrollHint");
 
@@ -278,6 +279,7 @@
   function setPlayingUI(isPlaying) {
     soundToggle.classList.toggle("is-playing", isPlaying);
     soundToggle.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+    if (soundToggleLabel) soundToggleLabel.textContent = isPlaying ? "Sound on" : "Sound off";
   }
 
   function playAudio() {
@@ -302,16 +304,24 @@
   function tryStartAudio() {
     if (audioStarted || !bgAudio) return;
     userPaused = false;
+    // Karan: the music must play from the beginning of the track — force
+    // frame 0 here too in case a blocked earlier attempt left currentTime
+    // advanced (some browsers tick currentTime a hair even on a rejected
+    // play() call).
+    bgAudio.currentTime = 0;
     playAudio();
   }
 
   function initAudio() {
     if (!bgAudio || !soundToggle) return;
+    setPlayingUI(false);
 
-    // Karan: keep the music on by default, don't gate it behind a click.
+    // Karan: keep the music on by default, don't gate it behind a click,
+    // and it must start from the very beginning of the track.
     // Try autoplay-with-sound immediately; browsers that block it (no prior
     // interaction in this session) reject the play() promise silently here,
     // and the first-interaction listeners below catch it the moment they can.
+    bgAudio.currentTime = 0;
     playAudio();
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (evt) {
       window.addEventListener(evt, tryStartAudio, { once: true, passive: true });

@@ -113,9 +113,9 @@ img { display: block; max-width: 100%; }
 }
 
 /* ---------- sound toggle ----------
-   Subtle icon-only fallback control — audio tries to start itself
-   (autoplay, else first-interaction), so this isn't the primary path,
-   just a quiet mute/unmute affordance that's always available. */
+   Audio tries to start itself (autoplay, else first-interaction), but
+   this control is always fully visible and clearly labeled — the explicit,
+   un-missable way to turn music on/off regardless of autoplay outcome. */
 .sound-toggle {
   position: fixed;
   top: clamp(14px, 3vw, 24px);
@@ -124,27 +124,34 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  gap: 8px;
   height: 34px;
-  padding: 0;
-  border: 1px solid rgba(215, 181, 109, 0.28);
-  border-radius: 50%;
-  background: rgba(7, 15, 14, 0.4);
+  padding: 0 14px 0 12px;
+  border: 1px solid rgba(215, 181, 109, 0.35);
+  border-radius: 18px;
+  background: rgba(7, 15, 14, 0.55);
   backdrop-filter: blur(8px);
-  color: rgba(232, 211, 160, 0.75);
+  color: rgba(232, 211, 160, 0.92);
   cursor: pointer;
   transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema), opacity 0.5s var(--ease-cinema);
   opacity: 0;
 }
-.sound-toggle.is-visible { opacity: 0.8; }
-.sound-toggle.is-visible:hover { opacity: 1; }
+.sound-toggle.is-visible { opacity: 1; }
 .sound-toggle:hover {
-  background: rgba(215, 181, 109, 0.14);
+  background: rgba(215, 181, 109, 0.18);
   border-color: var(--gold);
 }
-.sound-toggle .icon-on { display: none; }
+.sound-toggle .icon-on { display: none; flex: none; }
+.sound-toggle .icon-muted { flex: none; }
 .sound-toggle.is-playing .icon-on { display: block; }
 .sound-toggle.is-playing .icon-muted { display: none; }
+.sound-toggle-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 /* ---------- scroll hint (first frames only) ---------- */
 .scroll-hint {

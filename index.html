@@ -37,10 +37,12 @@
   </div>
 </div>
 
-<!-- mute/unmute — subtle fallback control; audio tries to autoplay itself -->
+<!-- mute/unmute — audio tries to autoplay itself from the start; this is
+     always visible and clearly labeled as the explicit fallback control -->
 <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" aria-pressed="false">
   <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.6"/><line x1="21" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="1.6"/></svg>
   <svg class="icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span class="sound-toggle-label" id="soundToggleLabel">Sound off</span>
 </button>
 
 <audio id="bgAudio" src="assets/audio/zeal-journey-theme.m4a" preload="auto" loop playsinline></audio>
