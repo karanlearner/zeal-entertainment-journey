@@ -1,0 +1,311 @@
+/* ============================================================
+   Zeal Z Entertainment — The Journey
+   Moody teal + amber-gold cinematic scrollytelling
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --ink: #070f0e;
+  --teal-deep: #0b1f1e;
+  --teal-mid: #123330;
+  --gold: #d7b56d;
+  --gold-soft: #e8d3a0;
+  --gold-dim: #9a814f;
+  --cream: #f3ecd9;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'EB Garamond', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ---------- progress rail ---------- */
+.progress-rail {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(215, 181, 109, 0.12);
+  z-index: 500;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-soft));
+  box-shadow: 0 0 8px rgba(215, 181, 109, 0.6);
+  transform-origin: left;
+}
+
+/* ---------- subtle film grain overlay ---------- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- stages ---------- */
+#storyScroller {
+  position: relative;
+  z-index: 1;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.stage-perspective {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+.stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+}
+
+/* soft cinematic edge vignette on every frame */
+.img-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(3, 8, 8, 0.55) 100%),
+    linear-gradient(180deg, rgba(3,8,8,0.35) 0%, transparent 18%, transparent 82%, rgba(3,8,8,0.45) 100%);
+}
+
+/* per-frame caption chip, bottom-left, minimal — a location/date tag, not a title */
+.img-stage::before {
+  content: attr(data-caption);
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: clamp(20px, 4vw, 44px);
+  z-index: 3;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(12px, 1.4vw, 15px);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s var(--ease-cinema), transform 0.6s var(--ease-cinema);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+.img-stage.is-active::before {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.img-stage--quick {
+  height: 72svh;
+  min-height: 380px;
+}
+
+/* ---------- HERO ---------- */
+.hero-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 80% at 50% 30%, rgba(19, 61, 56, 0.9) 0%, var(--teal-deep) 55%, var(--ink) 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(215,181,109,0.035) 0px, rgba(215,181,109,0.035) 1px, transparent 1px, transparent 90px);
+  opacity: 0.6;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(2,6,6,0.75) 100%);
+}
+
+.film-perf {
+  position: absolute;
+  left: 0; right: 0;
+  height: 22px;
+  z-index: 3;
+  background-image: repeating-linear-gradient(90deg, transparent 0, transparent 22px, rgba(215,181,109,0.55) 22px, rgba(215,181,109,0.55) 24px);
+  opacity: 0.35;
+}
+.film-perf--top { top: 0; }
+.film-perf--bottom { bottom: 0; }
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 760px;
+}
+
+.hero-logo {
+  width: clamp(150px, 22vw, 260px);
+  height: auto;
+  margin: 0 auto 28px;
+  filter: drop-shadow(0 8px 40px rgba(215, 181, 109, 0.25));
+  opacity: 0;
+}
+
+.hero-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.8vw, 18px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 18px;
+  opacity: 0;
+}
+
+.hero-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.4;
+  color: var(--cream);
+  margin: 0;
+  opacity: 0;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 5vh, 56px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: var(--gold-soft);
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+.scroll-cue svg { color: var(--gold-soft); }
+.scroll-dot {
+  animation: scrollDotMove 1.8s ease-in-out infinite;
+}
+@keyframes scrollDotMove {
+  0% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(9px); opacity: 0.2; }
+  61% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- CTA ---------- */
+.cta-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cta-button {
+  position: absolute;
+  z-index: 5;
+  bottom: clamp(64px, 14vh, 130px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  padding: 16px 42px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(13px, 1.4vw, 15px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(7, 15, 14, 0.35);
+  backdrop-filter: blur(6px);
+  transition: background 0.4s var(--ease-cinema), color 0.4s var(--ease-cinema), box-shadow 0.4s var(--ease-cinema);
+  opacity: 0;
+}
+.cta-button:hover {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 8px 30px rgba(215, 181, 109, 0.35);
+}
+.cta-footer {
+  position: absolute;
+  z-index: 5;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(232, 211, 160, 0.55);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-dot { animation: none; }
+  .stage-img, .hero-logo, .hero-kicker, .hero-line, .scroll-cue, .cta-button, .cta-footer {
+    transition: none !important;
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .stage { min-height: 420px; }
+  .stage-perspective { perspective: 900px; }
+  .img-stage::before { font-size: 11px; }
+
+  /* these frames are 16:9 with burned-in text — cover-cropping on a
+     portrait phone screen destroys the composition, so letterbox
+     instead (contain) against the matching near-black page bg,
+     which reads as an intentional cinematic aspect-ratio bar. */
+  .stage-img { object-fit: contain; }
+  .cta-button { padding: 14px 32px; }
+}
+
+@media (max-width: 480px) {
+  .hero-line { font-size: 18px; }
+}
