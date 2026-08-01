@@ -9,7 +9,7 @@
 <!-- Open Graph -->
 <meta property="og:title" content="Zeal Z Entertainment — The Journey">
 <meta property="og:description" content="From Bhopal to the world — eighteen years of Zeal Z Entertainment, told as a film.">
-<meta property="og:image" content="assets/images/1_Optimized/01-bhopal.webp">
+<meta property="og:image" content="assets/frames/frame_0001.webp">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23d7b56d%22>Z</text></svg>">
@@ -25,6 +25,26 @@
 </div>
 
 <div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- loading screen -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-mark">Z</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loaderBarFill"></div>
+    </div>
+    <p class="loader-label"><span id="loaderPct">0</span>% — preparing the film</p>
+  </div>
+</div>
+
+<!-- sound toggle -->
+<button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" aria-pressed="false">
+  <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.6"/><line x1="21" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="1.6"/></svg>
+  <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span class="sound-toggle-label">Sound</span>
+</button>
+
+<audio id="bgAudio" src="assets/audio/zeal-journey-theme.m4a" preload="auto" loop playsinline></audio>
 
 <main id="storyScroller">
 
@@ -45,160 +65,21 @@
     </button>
   </section>
 
-  <!-- STORY FRAMES -->
-  <section class="stage img-stage" data-stage="01" data-caption="2008 — Origin">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/01-bhopal-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/01-bhopal.webp" alt="Zeal Z Entertainment founded in Bhopal, 2008" loading="eager" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="02" data-caption="2010–2014 — Early Films">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/02-work-begins-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/02-work-begins.webp" alt="The work begins, 2010 to 2014" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="03" data-caption="2015–2018 — Bigger Films">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/03-body-of-work-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/03-body-of-work.webp" alt="A body of work, 2015 to 2018" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="04" data-caption="2019–2021 — Streaming Era">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/04-streaming-era-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/04-streaming-era.webp" alt="The streaming era, 2019 to 2021" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="05" data-caption="National Reach">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/05-across-india-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/05-across-india.webp" alt="Across India, national reach" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="06" data-caption="2022–2024 — International Acclaim">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/06-world-watching-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/06-world-watching.webp" alt="The world watching, 2022 to 2024" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="07" data-caption="Since 2015 — Film School">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/07-building-talent-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/07-building-talent.webp" alt="Building talent, film school and training" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="08" data-caption="India · UAE · Azerbaijan — Policy Work">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/08-shaping-industry-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/08-shaping-industry.webp" alt="Shaping the industry, policy work across India, UAE and Azerbaijan" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="09" data-caption="Since 2021 — 12 Ventures Backed">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/09-the-backer-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/09-the-backer.webp" alt="The backer, twelve ventures seed-invested since 2021" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="10" data-caption="Filmable + Bhopal Script Lab">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/10-film-education-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/10-film-education.webp" alt="Film education, Filmable and Bhopal Script Lab" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <!-- Going Global — 4 quick consecutive beats -->
-  <section class="stage img-stage img-stage--quick" data-stage="11a" data-caption="Going Global — New York">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/11a-going-global-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/11a-going-global.webp" alt="Going global, New York" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage img-stage--quick" data-stage="11b" data-caption="Going Global — Paris · London">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/11b-going-global-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/11b-going-global.webp" alt="Going global, Paris and London" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage img-stage--quick" data-stage="11c" data-caption="Going Global — Dubai">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/11c-going-global-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/11c-going-global.webp" alt="Going global, Dubai" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage img-stage--quick" data-stage="11d" data-caption="Going Global — India Studio">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/11d-going-global-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/11d-going-global.webp" alt="Going global, back to the India studio" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="12" data-caption="The Founder — Syed Zaid Ali">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/12-the-founder-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/12-the-founder.webp" alt="Syed Zaid Ali, Founder" loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
-  </section>
-
-  <section class="stage img-stage" data-stage="13" data-caption="400+ Films &amp; Projects">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/13-the-scale-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/13-the-scale.webp" alt="The scale, 400 plus films and projects" loading="lazy" width="2560" height="1440">
-      </picture>
+  <!-- SCROLL-SCRUBBED FILM -->
+  <section class="scrub-wrap" id="scrubWrap">
+    <div class="scrub-pin" id="scrubPin">
+      <canvas id="scrubCanvas"></canvas>
+      <div class="scrub-vignette" aria-hidden="true"></div>
+      <div class="scrub-caption" id="scrubCaption"></div>
+      <div class="film-perf film-perf--top" aria-hidden="true"></div>
+      <div class="film-perf film-perf--bottom" aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="stage cta-stage" id="cta" data-stage="cta">
-    <div class="stage-perspective">
-      <picture>
-        <source media="(max-width:760px)" srcset="assets/images/1_Optimized/mobile/14-cta-mobile.webp">
-        <img class="stage-img" src="assets/images/1_Optimized/14-cta.webp" alt="Your next film has a home. Make it with Zeal Z Entertainment." loading="lazy" width="2560" height="1440">
-      </picture>
-    </div>
+    <div class="cta-bg"></div>
+    <div class="hero-vignette"></div>
     <a class="cta-button" href="mailto:contact@zealz.in?subject=Let%27s%20make%20a%20film%20with%20Zeal%20Z%20Entertainment" target="_blank" rel="noopener">
       Start the conversation
     </a>
