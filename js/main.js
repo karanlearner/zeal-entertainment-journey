@@ -107,18 +107,12 @@
     var iw = img.naturalWidth, ih = img.naturalHeight;
     var canvasAspect = cssWidth / cssHeight;
     var imgAspect = iw / ih;
-    // narrow/portrait viewports: letterbox (contain) so the burned-in
-    // titles in the frame never get cropped off; wide viewports: fill (cover)
-    var mode = window.innerWidth <= 760 ? "contain" : "cover";
-
+    // Karan: no cropping, ever, on any screen (Mac/Windows, any laptop
+    // aspect ratio/window size) — the burned-in titles must always be
+    // fully visible. Always letterbox/pillarbox (contain), never cover.
     var dw, dh;
-    if (mode === "cover") {
-      if (canvasAspect > imgAspect) { dw = cssWidth; dh = cssWidth / imgAspect; }
-      else { dh = cssHeight; dw = cssHeight * imgAspect; }
-    } else {
-      if (canvasAspect > imgAspect) { dh = cssHeight; dw = cssHeight * imgAspect; }
-      else { dw = cssWidth; dh = cssWidth / imgAspect; }
-    }
+    if (canvasAspect > imgAspect) { dh = cssHeight; dw = cssHeight * imgAspect; }
+    else { dw = cssWidth; dh = cssWidth / imgAspect; }
     var dx = (cssWidth - dw) / 2;
     var dy = (cssHeight - dh) / 2;
 
